@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactActions, ContactLink } from "../../../components/contact-links";
 import { Breadcrumbs, FaqList, JsonLd, ServiceCard } from "../../../components/service-content";
-import { MobileContact } from "../../../components/site-chrome";
+import { FloatingContact } from "../../../components/site-chrome";
 import { breadcrumbSchema, pageMetadata, serviceSchema } from "../../../lib/seo";
 import { business, media, paths, servicePath } from "../../../lib/site";
 import { services } from "../../../lib/services";
@@ -96,7 +96,7 @@ export default async function ServicePage({ params }: PageProps) {
           {related.map((entry) => <ServiceCard key={entry.slug} service={entry} />)}
         </div>
       </section>
-      <MobileContact service={service} />
+      <FloatingContact service={service} />
     </div>
   );
 }

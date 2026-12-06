@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { paths } from "../lib/site";
-import { MobileContact } from "../components/site-chrome";
+import { FloatingContact } from "../components/site-chrome";
 
 export default function NotFound() {
   return (
@@ -11,7 +11,7 @@ export default function NotFound() {
         <Link href={paths.home} className="button button--primary">الصفحة الرئيسية</Link>
         <Link href={paths.services} className="button button--outline">عرض الخدمات</Link>
       </div>
-      <MobileContact />
+      <FloatingContact />
     </section>
   );
 }

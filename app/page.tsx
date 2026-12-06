@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactActions, ContactLink } from "../components/contact-links";
 import { FaqList, ServiceCard } from "../components/service-content";
-import { MobileContact } from "../components/site-chrome";
+import { FloatingContact } from "../components/site-chrome";
 import { pageMetadata } from "../lib/seo";
 import { business, media, paths } from "../lib/site";
 import { featuredSlugs, generalFaqs, services } from "../lib/services";
@@ -103,7 +103,7 @@ export default function HomePage() {
           <ContactActions placement="home-bottom" />
         </div>
       </section>
-      <MobileContact />
+      <FloatingContact />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ContactActions, ContactLink } from "../../components/contact-links";
 import { Breadcrumbs, JsonLd } from "../../components/service-content";
-import { MobileContact } from "../../components/site-chrome";
+import { FloatingContact } from "../../components/site-chrome";
 import { breadcrumbSchema, pageMetadata } from "../../lib/seo";
 import { business, media, paths } from "../../lib/site";
 
@@ -40,7 +40,7 @@ export default function ContactPage() {
           <figcaption>واجهة الورشة في شارع الحسين بن علي</figcaption>
         </figure>
       </section>
-      <MobileContact />
+      <FloatingContact />
     </div>
   );
 }
