@@ -3,6 +3,7 @@ import Link from "next/link";
 import { business, paths, servicePath } from "../lib/site";
 import type { Service } from "../lib/services";
 import { ContactLink } from "./contact-links";
+import { PhoneIcon, WhatsAppIcon } from "./contact-icons";
 
 const nav = [
   { label: "الرئيسية", path: paths.home },
@@ -89,11 +90,19 @@ export function SiteFooter() {
   );
 }
 
-export function MobileContact({ service }: { service?: Pick<Service, "name" | "slug"> }) {
+export function FloatingContact({ service }: { service?: Pick<Service, "name" | "slug"> }) {
   return (
-    <nav className="mobile-contact" aria-label="التواصل السريع">
-      <ContactLink kind="phone" placement="mobile-bar" service={service} className="button button--outline">اتصال</ContactLink>
-      <ContactLink kind="whatsapp" placement="mobile-bar" service={service} className="button button--whatsapp">واتساب</ContactLink>
+    <nav className="floating-contact" aria-label="التواصل السريع">
+      <ContactLink kind="phone" placement="floating-contact" service={service}
+        className="floating-contact__button floating-contact__button--phone" ariaLabel="اتصل بورشة حزمه">
+        <PhoneIcon />
+        <span className="floating-contact__label" aria-hidden="true">اتصل بالورشة</span>
+      </ContactLink>
+      <ContactLink kind="whatsapp" placement="floating-contact" service={service}
+        className="floating-contact__button floating-contact__button--whatsapp" ariaLabel="تواصل مع الورشة عبر واتساب">
+        <WhatsAppIcon />
+        <span className="floating-contact__label" aria-hidden="true">راسلنا على واتساب</span>
+      </ContactLink>
     </nav>
   );
 }

@@ -7,10 +7,11 @@ type ContactLinkProps = {
   placement: string;
   service?: Pick<Service, "name" | "slug">;
   className?: string;
+  ariaLabel?: string;
   children: ReactNode;
 };
 
-export function ContactLink({ kind, placement, service, className, children }: ContactLinkProps) {
+export function ContactLink({ kind, placement, service, className, ariaLabel, children }: ContactLinkProps) {
   const target = {
     whatsapp: { href: whatsappUrl(service?.name), event: "whatsapp_click" },
     phone: { href: "tel:" + business.internationalPhone, event: "phone_click" },
@@ -18,7 +19,7 @@ export function ContactLink({ kind, placement, service, className, children }: C
   }[kind];
 
   return (
-    <a className={className} href={target.href} data-contact-action={target.event}
+    <a className={className} href={target.href} aria-label={ariaLabel} data-contact-action={target.event}
       data-placement={placement} data-service={service?.slug}
       target={kind === "phone" ? undefined : "_blank"}
       rel={kind === "phone" ? undefined : "noopener noreferrer"}>

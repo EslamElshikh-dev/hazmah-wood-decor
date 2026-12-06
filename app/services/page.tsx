@@ -1,5 +1,5 @@
 import { Breadcrumbs, JsonLd, ServiceCard } from "../../components/service-content";
-import { MobileContact } from "../../components/site-chrome";
+import { FloatingContact } from "../../components/site-chrome";
 import { breadcrumbSchema, pageMetadata } from "../../lib/seo";
 import { business, paths } from "../../lib/site";
 import { groups, services } from "../../lib/services";
@@ -44,7 +44,7 @@ export default function ServicesPage() {
           </div>
         </section>
       ))}
-      <MobileContact />
+      <FloatingContact />
     </div>
   );
 }
