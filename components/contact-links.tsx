@@ -8,12 +8,13 @@ type ContactLinkProps = {
   service?: Pick<Service, "name" | "slug">;
   className?: string;
   ariaLabel?: string;
+  request?: string;
   children: ReactNode;
 };
 
-export function ContactLink({ kind, placement, service, className, ariaLabel, children }: ContactLinkProps) {
+export function ContactLink({ kind, placement, service, className, ariaLabel, request, children }: ContactLinkProps) {
   const target = {
-    whatsapp: { href: whatsappUrl(service?.name), event: "whatsapp_click" },
+    whatsapp: { href: whatsappUrl(service?.name, request), event: "whatsapp_click" },
     phone: { href: "tel:" + business.internationalPhone, event: "phone_click" },
     map: { href: business.mapsUrl, event: "map_click" },
   }[kind];

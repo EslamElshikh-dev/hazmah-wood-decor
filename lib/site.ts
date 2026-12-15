@@ -27,15 +27,21 @@ export function servicePath(slug: string) {
   return paths.services + slug + "/";
 }
 
-export function whatsappUrl(service?: string) {
+export function whatsappUrl(service?: string, request?: string) {
   const message = service
     ? "السلام عليكم، أرغب في الاستفسار عن " + service + " في الرياض. أقدر أرسل لكم صورة المساحة والمقاسات التقريبية."
     : "السلام عليكم، عندي طلب تفصيل خشب في الرياض وأرغب في عرض سعر.";
 
-  return "https://wa.me/" + business.internationalPhone.slice(1) + "?text=" + encodeURIComponent(message);
+  const text = request && service
+    ? "السلام عليكم، أبغى عرض سعر لخدمة " + service + " في الرياض. " + request
+    : message;
+  return "https://wa.me/" + business.internationalPhone.slice(1) + "?text=" + encodeURIComponent(text);
 }
 
 export const media = {
+  realStorage: { src: "/media/hazmah-storage.webp", width: 960, height: 951, alt: "خزائن سفلية بواجهات خشبية ورفوف جانبية مضاءة من صور ورشة حزمه" },
+  realWardrobe: { src: "/media/hazmah-wardrobe.webp", width: 960, height: 1222, alt: "دولاب بواجهات زجاجية سحّابة ومساحات تعليق وأدراج داخلية من صور ورشة حزمه" },
+  realCorner: { src: "/media/hazmah-corner.webp", width: 1140, height: 617, alt: "وحدة أرفف خشبية ورف ممتد على جدارين حول زاوية المكتب من صور ورشة حزمه" },
   hero: { src: "/media/walnut-wardrobe.webp", width: 1536, height: 1024, alt: "تصوّر لخزائن جوز ممتدة على جدار مع رفوف مضاءة" },
   wardrobe: { src: "/media/bedroom-wardrobe.webp", width: 512, height: 512, alt: "تصوّر لدولاب غرفة نوم بواجهات خشبية ووحدة أدراج" },
   dressing: { src: "/media/dressing-room.webp", width: 512, height: 512, alt: "تصوّر لغرفة ملابس بأرفف مفتوحة ومساحة لتعليق الملابس الطويلة" },
